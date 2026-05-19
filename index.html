@@ -3,553 +3,566 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Valeria | Community Manager & Editora Audiovisual</title>
-    <meta name="description" content="Portfolio profesional de Valeria: Community Manager, Creadora de Contenido y Editora Audiovisual.">
-    
+    <title>Omar Asfaray | Diseñador Gráfico</title>
+    <meta name="description" content="Portfolio de Omar Asfaray, Diseñador Gráfico Especializado en Branding y Entornos Digitales.">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
-    
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Outfit', 'sans-serif'],
+                        sans: ['"Space Grotesk"', 'sans-serif'],
                     },
                     colors: {
                         brand: {
-                            dark: '#0f172a',    // Slate 900
-                            light: '#f8fafc',   // Slate 50
-                            accent: '#6366f1',  // Indigo 500
-                            accentHover: '#4f46e5' // Indigo 600
+                            50: '#f0fdf4',
+                            400: '#4ade80', // Verde neón principal
+                            500: '#22c55e',
+                            900: '#14532d',
+                            dark: '#0a0a0a', // Fondo casi negro
+                            gray: '#171717'  // Tarjetas
+                        }
+                    },
+                    animation: {
+                        'blob': 'blob 7s infinite',
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        },
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
                         }
                     }
                 }
             }
         }
     </script>
-    
-    <!-- Phosphor Icons -->
-    <script src="https://unpkg.com/@phosphor-icons/web"></script>
-
     <style>
-        /* Custom scrollbar */
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: #0f172a; }
-        ::-webkit-scrollbar-thumb { background: #475569; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #6366f1; }
+        body {
+            background-color: #0a0a0a;
+            color: #f3f4f6;
+        }
         
-        .glass-nav {
-            background: rgba(15, 23, 42, 0.85);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0a0a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #4ade80;
         }
 
-        .modal {
-            transition: opacity 0.3s ease, visibility 0.3s ease;
+        /* Glassmorphism for Nav */
+        .glass-nav {
+            background: rgba(10, 10, 10, 0.7);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        /* Hover effects for project cards */
+        .project-card:hover .project-overlay {
+            opacity: 1;
+        }
+        .project-card:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Modal transitions */
+        .modal-active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .modal-inactive {
+            opacity: 0;
+            pointer-events: none;
         }
     </style>
 </head>
-<body class="bg-brand-dark text-brand-light font-sans antialiased selection:bg-brand-accent selection:text-white relative">
+<body class="antialiased overflow-x-hidden selection:bg-brand-400 selection:text-brand-dark">
 
-    <!-- Navegación -->
-    <nav class="fixed w-full z-40 glass-nav border-b border-slate-800 transition-all duration-300" id="navbar">
+    <nav class="fixed w-full z-50 glass-nav transition-all duration-300" id="navbar">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-20">
-                <div class="flex-shrink-0 flex items-center">
-                    <a href="#" class="text-2xl font-bold tracking-tighter hover:text-brand-accent transition-colors">
-                        VALERIA<span class="text-brand-accent">.</span>
+                <div class="flex-shrink-0">
+                    <a href="#" class="text-2xl font-bold tracking-tighter hover:text-brand-400 transition-colors">
+                        OA<span class="text-brand-400">.</span>
                     </a>
                 </div>
-                <!-- Menú Desktop -->
+                
+                <!-- Desktop Menu -->
                 <div class="hidden md:flex space-x-8">
-                    <a href="#inicio" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Inicio</a>
-                    <a href="#servicios" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Servicios</a>
-                    <a href="#portfolio" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Portfolio</a>
-                    <a href="#contacto" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Contacto</a>
+                    <a href="#about" class="text-sm uppercase tracking-widest text-gray-400 hover:text-white transition-colors">Sobre Mí</a>
+                    <a href="#work" class="text-sm uppercase tracking-widest text-gray-400 hover:text-white transition-colors">Proyectos</a>
+                    <a href="#services" class="text-sm uppercase tracking-widest text-gray-400 hover:text-white transition-colors">Servicios</a>
+                    <a href="#contact" class="text-sm uppercase tracking-widest text-brand-400 hover:text-brand-500 transition-colors font-semibold">Contactar</a>
                 </div>
-                <!-- Botón Menú Mobile -->
+
+                <!-- Mobile menu button -->
                 <div class="md:hidden flex items-center">
-                    <button id="mobile-menu-btn" class="text-slate-300 hover:text-white focus:outline-none">
-                        <i class="ph ph-list text-3xl"></i>
+                    <button id="mobile-menu-btn" class="text-gray-300 hover:text-white focus:outline-none">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
                     </button>
                 </div>
             </div>
         </div>
-        <!-- Menú Mobile -->
-        <div id="mobile-menu" class="md:hidden hidden bg-brand-dark border-b border-slate-800">
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden md:hidden bg-brand-dark/95 backdrop-blur-md border-b border-gray-800">
             <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
-                <a href="#inicio" class="block px-3 py-2 text-base font-medium text-slate-300 hover:text-white hover:bg-slate-800 rounded-md">Inicio</a>
-                <a href="#servicios" class="block px-3 py-2 text-base font-medium text-slate-300 hover:text-white hover:bg-slate-800 rounded-md">Servicios</a>
-                <a href="#portfolio" class="block px-3 py-2 text-base font-medium text-slate-300 hover:text-white hover:bg-slate-800 rounded-md">Portfolio</a>
-                <a href="#contacto" class="block px-3 py-2 text-base font-medium text-slate-300 hover:text-white hover:bg-slate-800 rounded-md">Contacto</a>
+                <a href="#about" class="block px-3 py-2 text-base font-medium text-gray-300 hover:text-white hover:bg-gray-800 rounded-md">Sobre Mí</a>
+                <a href="#work" class="block px-3 py-2 text-base font-medium text-gray-300 hover:text-white hover:bg-gray-800 rounded-md">Proyectos</a>
+                <a href="#services" class="block px-3 py-2 text-base font-medium text-gray-300 hover:text-white hover:bg-gray-800 rounded-md">Servicios</a>
+                <a href="#contact" class="block px-3 py-2 text-base font-medium text-brand-400 hover:bg-gray-800 rounded-md">Contactar</a>
             </div>
         </div>
     </nav>
 
-    <!-- Hero Section -->
-    <section id="inicio" class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden min-h-screen flex items-center">
-        <!-- Elementos decorativos de fondo -->
-        <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-brand-accent opacity-20 rounded-full blur-3xl -z-10 animate-pulse"></div>
-        <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-purple-600 opacity-20 rounded-full blur-3xl -z-10 animate-pulse" style="animation-delay: 2s;"></div>
+    <section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+        <!-- Background decorative blobs -->
+        <div class="absolute top-0 -left-4 w-72 h-72 bg-brand-400 rounded-full mix-blend-multiply filter blur-[128px] opacity-20 animate-blob"></div>
+        <div class="absolute top-0 -right-4 w-72 h-72 bg-purple-500 rounded-full mix-blend-multiply filter blur-[128px] opacity-20 animate-blob animation-delay-2000"></div>
+        <div class="absolute -bottom-8 left-20 w-72 h-72 bg-blue-500 rounded-full mix-blend-multiply filter blur-[128px] opacity-20 animate-blob animation-delay-4000"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center animate-fade-in-up">
+            <p class="text-brand-400 font-medium tracking-widest uppercase mb-4">Hola, soy</p>
+            <h1 class="text-6xl md:text-8xl lg:text-9xl font-bold tracking-tighter mb-6 leading-none">
+                Omar <br class="md:hidden"> Asfaray
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-400 max-w-2xl mx-auto mb-10 font-light">
+                Diseñador Gráfico & Director de Arte. <br/> Transformo ideas complejas en experiencias visuales memorables.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#work" class="px-8 py-4 bg-brand-400 text-brand-dark font-bold rounded-full hover:bg-brand-500 transition-colors flex items-center justify-center gap-2">
+                    Ver mis trabajos <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+                <a href="#contact" class="px-8 py-4 border border-gray-700 text-white font-bold rounded-full hover:bg-gray-800 transition-colors">
+                    Hablemos
+                </a>
+            </div>
+        </div>
         
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <i data-lucide="mouse" class="w-6 h-6 text-gray-500"></i>
+        </div>
+    </section>
+
+    <section id="about" class="py-24 bg-brand-gray relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
                 <div>
-                    <div class="inline-flex items-center space-x-2 bg-slate-800/50 border border-slate-700 rounded-full px-4 py-1.5 mb-6">
-                        <span class="relative flex h-3 w-3">
-                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-                            <span class="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
-                        </span>
-                        <span class="text-sm font-medium text-slate-300">Disponible para nuevos proyectos</span>
+                    <h2 class="text-4xl md:text-5xl font-bold mb-6">Diseño con <span class="text-brand-400">propósito</span>.</h2>
+                    <div class="space-y-6 text-gray-400 text-lg font-light leading-relaxed">
+                        <p>
+                            Mi enfoque del diseño gráfico va más allá de la estética. Creo que el buen diseño es una herramienta para resolver problemas, comunicar mensajes claros y generar una conexión emocional entre la marca y su audiencia.
+                        </p>
+                        <p>
+                            Con más de 5 años de experiencia en el sector, me especializo en la creación de identidades visuales sólidas y sistemas de diseño escalables para entornos digitales y físicos.
+                        </p>
                     </div>
-                    <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight mb-6 leading-tight">
-                        Impacto visual que <br class="hidden md:block" /> <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-accent to-purple-500">conecta.</span>
-                    </h1>
-                    <p class="text-lg md:text-xl text-slate-400 mb-8 max-w-lg">
-                        Soy <span class="text-white font-semibold">Valeria</span>. Community Manager, Creadora de Contenido y Editora Audiovisual. Transformo tu visión en estrategias digitales y vídeos que cautivan a tu audiencia.
-                    </p>
-                    <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
-                        <a href="#contacto" class="inline-flex justify-center items-center px-6 py-3 border border-transparent text-base font-medium rounded-lg text-white bg-brand-accent hover:bg-brand-accentHover shadow-lg shadow-indigo-500/30 transition-all duration-300">
-                            Hablemos de tu proyecto
-                        </a>
-                        <a href="#portfolio" class="inline-flex justify-center items-center px-6 py-3 border border-slate-700 text-base font-medium rounded-lg text-slate-300 bg-slate-800/50 hover:bg-slate-800 hover:text-white transition-all duration-300">
-                            Ver mis trabajos <i class="ph ph-arrow-right ml-2"></i>
-                        </a>
+                    <div class="mt-10 grid grid-cols-2 gap-8 border-t border-gray-800 pt-10">
+                        <div>
+                            <p class="text-4xl font-bold text-white mb-2">50+</p>
+                            <p class="text-sm text-gray-500 uppercase tracking-wider">Proyectos Completados</p>
+                        </div>
+                        <div>
+                            <p class="text-4xl font-bold text-white mb-2">100%</p>
+                            <p class="text-sm text-gray-500 uppercase tracking-wider">Clientes Satisfechos</p>
+                        </div>
                     </div>
                 </div>
-                <div class="relative hidden lg:block">
-                    <!-- Placeholder de imagen/video reel -->
-                    <div class="relative w-full aspect-[4/5] bg-gradient-to-br from-slate-800 to-slate-900 rounded-2xl overflow-hidden border border-slate-700 shadow-2xl transform rotate-2 hover:rotate-0 transition-transform duration-500">
-                        <div class="absolute inset-0 flex items-center justify-center opacity-50">
-                            <i class="ph ph-play-circle text-8xl text-slate-600"></i>
-                        </div>
-                        <!-- Decorative UI elements overlay -->
-                        <div class="absolute top-4 left-4 bg-black/60 backdrop-blur-md rounded-lg p-3 border border-slate-700 flex items-center space-x-3">
-                            <div class="w-10 h-10 bg-gradient-to-r from-brand-accent to-purple-500 rounded-full"></div>
-                            <div>
-                                <div class="h-2 w-20 bg-slate-600 rounded mb-2"></div>
-                                <div class="h-2 w-12 bg-slate-700 rounded"></div>
-                            </div>
-                        </div>
-                        <div class="absolute bottom-4 right-4 flex space-x-2">
-                            <div class="bg-red-500/20 text-red-400 text-xs px-3 py-1 rounded-full border border-red-500/30 backdrop-blur-md flex items-center">
-                                <i class="ph-fill ph-heart mr-1"></i> 12.4k
-                            </div>
-                        </div>
+                <div class="relative">
+                    <!-- Placeholder for portrait/abstract graphic -->
+                    <div class="aspect-[4/5] rounded-2xl overflow-hidden relative">
+                        <img src="https://placehold.co/800x1000/171717/333333?text=Omar+Asfaray+Portrait" alt="Omar Asfaray" class="object-cover w-full h-full grayscale hover:grayscale-0 transition-all duration-700">
+                        <!-- Decorative element -->
+                        <div class="absolute -bottom-6 -left-6 w-32 h-32 bg-brand-400 rounded-full mix-blend-difference"></div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Servicios Section -->
-    <section id="servicios" class="py-20 bg-slate-900/50 border-y border-slate-800">
+    <section id="work" class="py-24 relative">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-16">
-                <h2 class="text-brand-accent font-semibold tracking-wide uppercase text-sm mb-2">Mis Servicios</h2>
-                <h3 class="text-3xl md:text-4xl font-bold text-white">Soluciones creativas integrales</h3>
+            <div class="flex justify-between items-end mb-16">
+                <div>
+                    <span class="text-brand-400 uppercase tracking-widest text-sm font-semibold mb-2 block">Portfolio</span>
+                    <h2 class="text-4xl md:text-5xl font-bold">Trabajos Seleccionados</h2>
+                </div>
             </div>
-            
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <!-- Servicio 1 -->
-                <div class="bg-slate-800/40 p-8 rounded-2xl border border-slate-700 hover:border-brand-accent transition-colors duration-300 group">
-                    <div class="w-14 h-14 bg-brand-accent/20 rounded-xl flex items-center justify-center mb-6 text-brand-accent group-hover:scale-110 transition-transform duration-300">
-                        <i class="ph ph-share-network text-3xl"></i>
+
+            <!-- Masonry-ish Grid for Projects -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                
+                <!-- Project 1 (Large) -->
+                <div class="project-card relative rounded-2xl overflow-hidden cursor-pointer md:col-span-2 aspect-[16/9] bg-gray-800">
+                    <img src="https://placehold.co/1200x675/222/555?text=Brand+Identity+Nova" alt="Proyecto Nova" class="w-full h-full object-cover transition-transform duration-700">
+                    <div class="project-overlay absolute inset-0 bg-gradient-to-t from-brand-dark/90 via-brand-dark/50 to-transparent opacity-0 transition-opacity duration-300 flex flex-col justify-end p-8">
+                        <span class="text-brand-400 text-sm tracking-widest uppercase mb-2">Branding & Web</span>
+                        <h3 class="text-3xl font-bold text-white mb-2">Nova Technologies</h3>
+                        <p class="text-gray-300 max-w-xl">Rediseño completo de identidad corporativa y sistema de diseño UI para startup tecnológica.</p>
                     </div>
-                    <h4 class="text-xl font-semibold text-white mb-3">Community Management</h4>
-                    <p class="text-slate-400 leading-relaxed">
-                        Gestión estratégica de redes sociales. Construyo comunidades activas, moderación, análisis de métricas y planificación de calendarios editoriales para que tu marca destaque.
-                    </p>
+                </div>
+
+                <!-- Project 2 (Square) -->
+                <div class="project-card relative rounded-2xl overflow-hidden cursor-pointer aspect-square bg-gray-800">
+                    <img src="https://placehold.co/800x800/1a1a1a/444?text=Editorial+Design" alt="Editorial" class="w-full h-full object-cover transition-transform duration-700">
+                    <div class="project-overlay absolute inset-0 bg-gradient-to-t from-brand-dark/90 via-brand-dark/20 to-transparent opacity-0 transition-opacity duration-300 flex flex-col justify-end p-8">
+                        <span class="text-brand-400 text-sm tracking-widest uppercase mb-2">Editorial</span>
+                        <h3 class="text-2xl font-bold text-white mb-2">Revista Vértice</h3>
+                        <p class="text-gray-300 text-sm">Dirección de arte y maquetación.</p>
+                    </div>
+                </div>
+
+                <!-- Project 3 (Square) -->
+                <div class="project-card relative rounded-2xl overflow-hidden cursor-pointer aspect-square bg-gray-800">
+                    <img src="https://placehold.co/800x800/2a2a2a/666?text=Packaging+Aura" alt="Packaging" class="w-full h-full object-cover transition-transform duration-700">
+                    <div class="project-overlay absolute inset-0 bg-gradient-to-t from-brand-dark/90 via-brand-dark/20 to-transparent opacity-0 transition-opacity duration-300 flex flex-col justify-end p-8">
+                        <span class="text-brand-400 text-sm tracking-widest uppercase mb-2">Packaging</span>
+                        <h3 class="text-2xl font-bold text-white mb-2">Café Aura</h3>
+                        <p class="text-gray-300 text-sm">Diseño de empaques para café de especialidad.</p>
+                    </div>
                 </div>
                 
-                <!-- Servicio 2 -->
-                <div class="bg-slate-800/40 p-8 rounded-2xl border border-slate-700 hover:border-purple-500 transition-colors duration-300 group">
-                    <div class="w-14 h-14 bg-purple-500/20 rounded-xl flex items-center justify-center mb-6 text-purple-500 group-hover:scale-110 transition-transform duration-300">
-                        <i class="ph ph-camera text-3xl"></i>
+                <!-- Project 4 (Large) -->
+                <div class="project-card relative rounded-2xl overflow-hidden cursor-pointer md:col-span-2 aspect-[21/9] bg-gray-800">
+                    <img src="https://placehold.co/1200x515/111/333?text=UI/UX+App+Design" alt="App Design" class="w-full h-full object-cover transition-transform duration-700">
+                    <div class="project-overlay absolute inset-0 bg-gradient-to-t from-brand-dark/90 via-brand-dark/50 to-transparent opacity-0 transition-opacity duration-300 flex flex-col justify-end p-8">
+                        <span class="text-brand-400 text-sm tracking-widest uppercase mb-2">UI / UX</span>
+                        <h3 class="text-3xl font-bold text-white mb-2">FinApp Interface</h3>
+                        <p class="text-gray-300 max-w-xl">Diseño de interfaz de usuario para aplicación de finanzas personales centrada en la accesibilidad.</p>
                     </div>
-                    <h4 class="text-xl font-semibold text-white mb-3">Creación de Contenido</h4>
-                    <p class="text-slate-400 leading-relaxed">
-                        Producción de contenido original (UGC, Reels, TikToks, fotografía). Diseño visual atractivo que comunica los valores de tu marca y genera engagement directo con el usuario.
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="py-24 bg-brand-gray border-y border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-brand-400 uppercase tracking-widest text-sm font-semibold mb-2 block">Mis Especialidades</span>
+                <h2 class="text-4xl md:text-5xl font-bold">¿En qué te puedo ayudar?</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="p-8 rounded-2xl bg-brand-dark border border-gray-800 hover:border-brand-400 transition-colors group">
+                    <div class="w-14 h-14 bg-gray-800 rounded-xl flex items-center justify-center mb-6 group-hover:bg-brand-400 transition-colors">
+                        <i data-lucide="pen-tool" class="w-7 h-7 text-white group-hover:text-brand-dark transition-colors"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Identidad de Marca</h3>
+                    <p class="text-gray-400 font-light leading-relaxed">
+                        Creación de logotipos, manuales de marca, tipografía y paletas de color. Construyo marcas desde cero que destacan en su sector.
                     </p>
                 </div>
 
-                <!-- Servicio 3 -->
-                <div class="bg-slate-800/40 p-8 rounded-2xl border border-slate-700 hover:border-pink-500 transition-colors duration-300 group">
-                    <div class="w-14 h-14 bg-pink-500/20 rounded-xl flex items-center justify-center mb-6 text-pink-500 group-hover:scale-110 transition-transform duration-300">
-                        <i class="ph ph-video-camera text-3xl"></i>
+                <!-- Service 2 -->
+                <div class="p-8 rounded-2xl bg-brand-dark border border-gray-800 hover:border-brand-400 transition-colors group">
+                    <div class="w-14 h-14 bg-gray-800 rounded-xl flex items-center justify-center mb-6 group-hover:bg-brand-400 transition-colors">
+                        <i data-lucide="layout" class="w-7 h-7 text-white group-hover:text-brand-dark transition-colors"></i>
                     </div>
-                    <h4 class="text-xl font-semibold text-white mb-3">Edición Audiovisual</h4>
-                    <p class="text-slate-400 leading-relaxed">
-                        Montaje y postproducción de vídeo profesional. Desde formatos cortos para redes sociales hasta vídeos corporativos, aplicando color grading, motion graphics y diseño sonoro.
+                    <h3 class="text-xl font-bold mb-4">Diseño UI / UX</h3>
+                    <p class="text-gray-400 font-light leading-relaxed">
+                        Diseño de interfaces web y móviles centradas en el usuario. Prototipado, wireframes y diseño visual de alta fidelidad.
+                    </p>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="p-8 rounded-2xl bg-brand-dark border border-gray-800 hover:border-brand-400 transition-colors group">
+                    <div class="w-14 h-14 bg-gray-800 rounded-xl flex items-center justify-center mb-6 group-hover:bg-brand-400 transition-colors">
+                        <i data-lucide="book-open" class="w-7 h-7 text-white group-hover:text-brand-dark transition-colors"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Diseño Editorial</h3>
+                    <p class="text-gray-400 font-light leading-relaxed">
+                        Maquetación de libros, revistas, catálogos y memorias. Cuidado obsesivo por la jerarquía tipográfica y las retículas.
                     </p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Portfolio Section -->
-    <section id="portfolio" class="py-20">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row justify-between items-end mb-12">
-                <div>
-                    <h2 class="text-brand-accent font-semibold tracking-wide uppercase text-sm mb-2">Trabajos Destacados</h2>
-                    <h3 class="text-3xl md:text-4xl font-bold text-white">Mi Portfolio</h3>
-                </div>
-                <div class="mt-4 md:mt-0 flex space-x-4">
-                    <button class="px-4 py-2 text-sm text-white bg-slate-800 rounded-lg hover:bg-slate-700 transition-colors">Todos</button>
-                    <button class="px-4 py-2 text-sm text-slate-400 hover:text-white transition-colors">Reels</button>
-                    <button class="px-4 py-2 text-sm text-slate-400 hover:text-white transition-colors">Campañas</button>
-                </div>
-            </div>
+    <section id="contact" class="py-24 relative overflow-hidden">
+        <!-- Decoration -->
+        <div class="absolute right-0 top-1/2 -translate-y-1/2 w-96 h-96 bg-brand-400 rounded-full mix-blend-multiply filter blur-[150px] opacity-10"></div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- Item 1 -->
-                <div class="group relative aspect-[4/5] rounded-xl overflow-hidden bg-slate-800 cursor-pointer">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent z-10"></div>
-                    <div class="absolute inset-0 flex items-center justify-center opacity-30 group-hover:scale-110 transition-transform duration-700">
-                        <i class="ph ph-image text-6xl text-slate-600"></i>
-                    </div>
-                    <div class="absolute bottom-0 left-0 right-0 p-6 z-20 translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
-                        <span class="text-xs font-semibold px-2 py-1 bg-brand-accent/90 rounded text-white mb-3 inline-block">Campaña Moda</span>
-                        <h4 class="text-xl font-bold text-white mb-1">Lanzamiento Verano</h4>
-                        <p class="text-sm text-slate-300 opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-100">Dirección de arte y edición de Reels.</p>
-                    </div>
-                </div>
-
-                <!-- Item 2 -->
-                <div class="group relative aspect-[4/5] rounded-xl overflow-hidden bg-slate-800 cursor-pointer">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent z-10"></div>
-                    <div class="absolute inset-0 flex items-center justify-center opacity-30 group-hover:scale-110 transition-transform duration-700">
-                        <i class="ph ph-video text-6xl text-slate-600"></i>
-                    </div>
-                    <div class="absolute bottom-0 left-0 right-0 p-6 z-20 translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
-                        <span class="text-xs font-semibold px-2 py-1 bg-purple-500/90 rounded text-white mb-3 inline-block">Gastronomía</span>
-                        <h4 class="text-xl font-bold text-white mb-1">Restaurante "El Sabor"</h4>
-                        <p class="text-sm text-slate-300 opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-100">Gestión de RRSS mensual y fotografía.</p>
-                    </div>
-                </div>
-
-                <!-- Item 3 -->
-                <div class="group relative aspect-[4/5] rounded-xl overflow-hidden bg-slate-800 cursor-pointer">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent z-10"></div>
-                    <div class="absolute inset-0 flex items-center justify-center opacity-30 group-hover:scale-110 transition-transform duration-700">
-                        <i class="ph ph-play text-6xl text-slate-600"></i>
-                    </div>
-                    <div class="absolute bottom-0 left-0 right-0 p-6 z-20 translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
-                        <span class="text-xs font-semibold px-2 py-1 bg-pink-500/90 rounded text-white mb-3 inline-block">Edición de Vídeo</span>
-                        <h4 class="text-xl font-bold text-white mb-1">Documental Corto</h4>
-                        <p class="text-sm text-slate-300 opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-100">Postproducción y etalonaje digital.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contacto Section -->
-    <section id="contacto" class="py-20 bg-slate-900/50 border-t border-slate-800 relative overflow-hidden">
-        <div class="absolute right-0 top-0 w-1/2 h-full bg-brand-accent/5 rounded-l-full blur-3xl -z-10"></div>
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
                 <div>
-                    <h2 class="text-3xl md:text-5xl font-bold text-white mb-6">¿Trabajamos juntos?</h2>
-                    <p class="text-slate-400 mb-8 text-lg">
-                        Ya sea que necesites una estrategia de redes sociales, contenido viral o un vídeo espectacular. Cuéntame tu idea y la haremos realidad.
+                    <h2 class="text-5xl md:text-7xl font-bold mb-6 tracking-tighter">Hablemos de tu próximo proyecto.</h2>
+                    <p class="text-xl text-gray-400 font-light mb-10">
+                        ¿Tienes una idea en mente? Escríbeme y veamos cómo podemos trabajar juntos para hacerla realidad.
                     </p>
                     
-                    <div class="space-y-6 mb-8">
-                        <div class="flex items-center space-x-4">
-                            <div class="w-12 h-12 bg-slate-800 rounded-full flex items-center justify-center text-brand-accent">
-                                <i class="ph ph-envelope-simple text-2xl"></i>
+                    <div class="space-y-6">
+                        <a href="mailto:hola@omarasfaray.com" class="flex items-center gap-4 text-xl hover:text-brand-400 transition-colors">
+                            <div class="w-12 h-12 bg-gray-800 rounded-full flex items-center justify-center">
+                                <i data-lucide="mail" class="w-5 h-5"></i>
                             </div>
-                            <div>
-                                <p class="text-sm text-slate-500">Email</p>
-                                <a href="mailto:hola@valeriacreative.com" class="text-white hover:text-brand-accent transition-colors font-medium">hola@valeriacreative.com</a>
+                            hola@omarasfaray.com
+                        </a>
+                        <div class="flex items-center gap-4 text-xl">
+                            <div class="w-12 h-12 bg-gray-800 rounded-full flex items-center justify-center">
+                                <i data-lucide="map-pin" class="w-5 h-5"></i>
                             </div>
-                        </div>
-                        <div class="flex items-center space-x-4">
-                            <div class="w-12 h-12 bg-slate-800 rounded-full flex items-center justify-center text-brand-accent">
-                                <i class="ph ph-map-pin text-2xl"></i>
-                            </div>
-                            <div>
-                                <p class="text-sm text-slate-500">Ubicación</p>
-                                <p class="text-white font-medium">Remoto / Zaragoza, España</p>
-                            </div>
+                            Madrid, España (Disponible remoto)
                         </div>
                     </div>
 
-                    <div class="flex space-x-4">
-                        <a href="#" class="w-10 h-10 bg-slate-800 hover:bg-brand-accent rounded-full flex items-center justify-center text-slate-400 hover:text-white transition-all duration-300">
-                            <i class="ph ph-instagram-logo text-xl"></i>
+                    <div class="mt-12 flex gap-4">
+                        <a href="#" class="w-12 h-12 border border-gray-700 rounded-full flex items-center justify-center hover:bg-brand-400 hover:border-brand-400 hover:text-brand-dark transition-all">
+                            <i data-lucide="instagram" class="w-5 h-5"></i>
                         </a>
-                        <a href="#" class="w-10 h-10 bg-slate-800 hover:bg-brand-accent rounded-full flex items-center justify-center text-slate-400 hover:text-white transition-all duration-300">
-                            <i class="ph ph-tiktok-logo text-xl"></i>
+                        <a href="#" class="w-12 h-12 border border-gray-700 rounded-full flex items-center justify-center hover:bg-brand-400 hover:border-brand-400 hover:text-brand-dark transition-all">
+                            <i data-lucide="linkedin" class="w-5 h-5"></i>
                         </a>
-                        <a href="#" class="w-10 h-10 bg-slate-800 hover:bg-brand-accent rounded-full flex items-center justify-center text-slate-400 hover:text-white transition-all duration-300">
-                            <i class="ph ph-linkedin-logo text-xl"></i>
+                        <a href="#" class="w-12 h-12 border border-gray-700 rounded-full flex items-center justify-center hover:bg-brand-400 hover:border-brand-400 hover:text-brand-dark transition-all">
+                            <i data-lucide="dribbble" class="w-5 h-5"></i>
                         </a>
                     </div>
                 </div>
 
-                <div class="bg-slate-800/40 p-8 rounded-2xl border border-slate-700 backdrop-blur-sm">
-                    <form onsubmit="event.preventDefault(); alert('Formulario de prueba enviado. (Simulación)');" class="space-y-6">
-                        <div>
-                            <label for="nombre" class="block text-sm font-medium text-slate-300 mb-2">Nombre</label>
-                            <input type="text" id="nombre" class="w-full bg-slate-900/50 border border-slate-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-brand-accent focus:border-transparent transition-colors" placeholder="Tu nombre" required>
-                        </div>
-                        <div>
-                            <label for="email" class="block text-sm font-medium text-slate-300 mb-2">Email</label>
-                            <input type="email" id="email" class="w-full bg-slate-900/50 border border-slate-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-brand-accent focus:border-transparent transition-colors" placeholder="tu@email.com" required>
-                        </div>
-                        <div>
-                            <label for="mensaje" class="block text-sm font-medium text-slate-300 mb-2">Mensaje</label>
-                            <textarea id="mensaje" rows="4" class="w-full bg-slate-900/50 border border-slate-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-brand-accent focus:border-transparent transition-colors" placeholder="Cuéntame sobre tu proyecto..." required></textarea>
-                        </div>
-                        <div class="flex items-start">
-                            <div class="flex items-center h-5">
-                                <input id="privacidad" type="checkbox" required class="w-4 h-4 rounded bg-slate-900 border-slate-700 text-brand-accent focus:ring-brand-accent focus:ring-offset-slate-900 cursor-pointer">
+                <!-- Contact Form -->
+                <div class="bg-brand-gray p-8 rounded-3xl border border-gray-800">
+                    <form onsubmit="event.preventDefault(); showMessage('¡Mensaje enviado con éxito! Me pondré en contacto contigo pronto.');">
+                        <div class="space-y-6">
+                            <div>
+                                <label for="name" class="block text-sm font-medium text-gray-400 mb-2">Nombre</label>
+                                <input type="text" id="name" required class="w-full bg-brand-dark border border-gray-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-brand-400 transition-colors placeholder-gray-600" placeholder="Tu nombre">
                             </div>
-                            <div class="ml-3 text-sm">
-                                <label for="privacidad" class="text-slate-400">He leído y acepto la <button type="button" onclick="openModal('modal-privacidad')" class="text-brand-accent hover:underline">Política de Privacidad</button>.</label>
+                            <div>
+                                <label for="email" class="block text-sm font-medium text-gray-400 mb-2">Email</label>
+                                <input type="email" id="email" required class="w-full bg-brand-dark border border-gray-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-brand-400 transition-colors placeholder-gray-600" placeholder="tu@email.com">
                             </div>
+                            <div>
+                                <label for="message" class="block text-sm font-medium text-gray-400 mb-2">Mensaje</label>
+                                <textarea id="message" rows="4" required class="w-full bg-brand-dark border border-gray-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-brand-400 transition-colors placeholder-gray-600 resize-none" placeholder="Cuéntame sobre tu proyecto..."></textarea>
+                            </div>
+                            
+                            <!-- Custom Message Box for Form Feedback -->
+                            <div id="form-feedback" class="hidden p-4 rounded-xl bg-brand-400/10 border border-brand-400 text-brand-400 text-sm font-medium"></div>
+
+                            <button type="submit" class="w-full py-4 bg-brand-400 text-brand-dark font-bold rounded-xl hover:bg-brand-500 transition-colors flex justify-center items-center gap-2">
+                                Enviar mensaje <i data-lucide="send" class="w-4 h-4"></i>
+                            </button>
                         </div>
-                        <button type="submit" class="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-brand-accent hover:bg-brand-accentHover focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-slate-900 focus:ring-brand-accent transition-colors">
-                            Enviar Mensaje <i class="ph ph-paper-plane-tilt ml-2 text-lg"></i>
-                        </button>
                     </form>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Footer -->
-    <footer class="bg-brand-dark border-t border-slate-800 py-12">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center">
-            <div class="mb-6 md:mb-0">
-                <a href="#" class="text-2xl font-bold tracking-tighter text-white">
-                    VALERIA<span class="text-brand-accent">.</span>
-                </a>
-                <p class="text-slate-500 text-sm mt-2">© 2026 Valeria Creative. Todos los derechos reservados.</p>
-            </div>
-            <div class="flex flex-wrap justify-center gap-4 text-sm text-slate-400">
-                <button onclick="openModal('modal-aviso')" class="hover:text-white transition-colors">Aviso Legal</button>
-                <span class="hidden sm:inline">|</span>
-                <button onclick="openModal('modal-privacidad')" class="hover:text-white transition-colors">Política de Privacidad</button>
-                <span class="hidden sm:inline">|</span>
-                <button onclick="openModal('modal-cookies')" class="hover:text-white transition-colors">Política de Cookies</button>
+    <footer class="border-t border-gray-800 pt-16 pb-8 bg-brand-dark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="text-2xl font-bold tracking-tighter">
+                    OA<span class="text-brand-400">.</span>
+                </div>
+                
+                <div class="flex flex-wrap justify-center gap-6 text-sm text-gray-500">
+                    <button onclick="openModal('legal-modal')" class="hover:text-white transition-colors">Aviso Legal</button>
+                    <button onclick="openModal('privacy-modal')" class="hover:text-white transition-colors">Política de Privacidad</button>
+                    <button onclick="openModal('cookies-modal')" class="hover:text-white transition-colors">Política de Cookies</button>
+                </div>
+                
+                <div class="text-sm text-gray-500">
+                    &copy; <span id="current-year"></span> Omar Asfaray. Todos los derechos reservados.
+                </div>
             </div>
         </div>
     </footer>
 
-    <!-- PRIMERA CAPA: BANNER DE COOKIES -->
-    <div id="cookie-banner" class="fixed bottom-0 left-0 w-full bg-slate-900 border-t border-slate-700 p-4 md:p-6 z-50 transform translate-y-full transition-transform duration-500 shadow-[0_-10px_40px_rgba(0,0,0,0.5)]">
-        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
-            <div class="text-sm text-slate-300 md:w-2/3">
-                <p>
-                    <i class="ph-fill ph-cookie text-brand-accent mr-2 text-lg align-middle"></i>
-                    Utilizamos cookies propias y de terceros para fines analíticos y para mostrarte publicidad personalizada en base a un perfil elaborado a partir de tus hábitos de navegación. 
-                    Puedes aceptar todas las cookies pulsando el botón "Aceptar", o leer más en nuestra <button onclick="openModal('modal-cookies')" class="text-brand-accent underline hover:text-white">Política de Cookies</button>.
-                </p>
-            </div>
-            <div class="flex flex-shrink-0 space-x-3 w-full md:w-auto">
-                <button id="btn-rechazar-cookies" class="flex-1 md:flex-none px-4 py-2 border border-slate-600 text-slate-300 rounded-lg hover:bg-slate-800 transition-colors text-sm font-medium">
-                    Rechazar
-                </button>
-                <button id="btn-aceptar-cookies" class="flex-1 md:flex-none px-4 py-2 bg-brand-accent text-white rounded-lg hover:bg-brand-accentHover transition-colors text-sm font-medium shadow-lg shadow-brand-accent/20">
-                    Aceptar Todas
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- SEGUNDA CAPA: MODALES LEGALES -->
-
-    <!-- Modal Aviso Legal -->
-    <div id="modal-aviso" class="modal fixed inset-0 z-[60] opacity-0 invisible flex items-center justify-center p-4">
-        <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="closeModal('modal-aviso')"></div>
-        <div class="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-3xl max-h-[80vh] overflow-y-auto relative z-10 shadow-2xl">
-            <div class="p-6 md:p-8">
-                <div class="flex justify-between items-center mb-6 border-b border-slate-800 pb-4">
-                    <h2 class="text-2xl font-bold text-white">Aviso Legal</h2>
-                    <button onclick="closeModal('modal-aviso')" class="text-slate-400 hover:text-white bg-slate-800 rounded-full p-2"><i class="ph ph-x"></i></button>
-                </div>
-                <div class="prose prose-invert prose-slate max-w-none text-sm text-slate-300 space-y-4">
-                    <p>En cumplimiento de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y de Comercio Electrónico (LSSI-CE), se informa a los usuarios que el titular de este sitio web es Valeria (en adelante "El Titular").</p>
-                    <h3 class="text-white font-semibold mt-4">1. Datos Identificativos</h3>
-                    <ul class="list-disc pl-5">
-                        <li><strong>Titular:</strong> Valeria [Apellidos/Nombre de empresa]</li>
-                        <li><strong>NIF/CIF:</strong> [Número]</li>
-                        <li><strong>Domicilio:</strong> [Dirección Completa, Zaragoza, España]</li>
-                        <li><strong>Email de contacto:</strong> hola@valeriacreative.com</li>
-                    </ul>
-                    <h3 class="text-white font-semibold mt-4">2. Condiciones de Uso</h3>
-                    <p>El acceso y/o uso de este portal web atribuye la condición de USUARIO, que acepta, desde dicho acceso y/o uso, las Condiciones Generales de Uso aquí reflejadas. El usuario asume la responsabilidad del uso del portal.</p>
-                    <h3 class="text-white font-semibold mt-4">3. Propiedad Intelectual e Industrial</h3>
-                    <p>El Titular por sí o como cesionaria, es titular de todos los derechos de propiedad intelectual e industrial de su página web, así como de los elementos contenidos en la misma (a título enunciativo, imágenes, sonido, audio, vídeo, software o textos; marcas o logotipos, etc.). Todos los derechos reservados.</p>
-                </div>
-                <div class="mt-8 pt-4 border-t border-slate-800 text-right">
-                    <button onclick="closeModal('modal-aviso')" class="px-6 py-2 bg-slate-800 text-white rounded-lg hover:bg-slate-700 transition-colors">Cerrar</button>
-                </div>
+    <!-- Legal Notice Modal -->
+    <div id="legal-modal" class="fixed inset-0 z-[100] flex items-center justify-center modal-inactive transition-opacity duration-300">
+        <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" onclick="closeModal('legal-modal')"></div>
+        <div class="relative bg-brand-gray w-full max-w-3xl max-h-[80vh] overflow-y-auto rounded-2xl border border-gray-700 p-8 shadow-2xl m-4">
+            <button onclick="closeModal('legal-modal')" class="absolute top-4 right-4 text-gray-400 hover:text-white">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+            <h2 class="text-2xl font-bold mb-6 text-white">Aviso Legal</h2>
+            <div class="prose prose-invert max-w-none text-gray-300 text-sm space-y-4">
+                <p><strong>1. Datos identificativos:</strong><br>
+                En cumplimiento con el deber de información recogido en artículo 10 de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y del Comercio Electrónico, a continuación se reflejan los siguientes datos: la empresa titular de dominio web es Omar Asfaray (en adelante, El Diseñador), con domicilio a estos efectos en [Dirección completa] número de C.I.F.: [Número de CIF/NIF] Correo electrónico de contacto: hola@omarasfaray.com del sitio web.</p>
+                <p><strong>2. Usuarios:</strong><br>
+                El acceso y/o uso de este portal de El Diseñador atribuye la condición de USUARIO, que acepta, desde dicho acceso y/o uso, las Condiciones Generales de Uso aquí reflejadas.</p>
+                <p><strong>3. Uso del portal:</strong><br>
+                omarasfaray.com proporciona el acceso a multitud de informaciones, servicios, programas o datos (en adelante, "los contenidos") en Internet pertenecientes a El Diseñador o a sus licenciantes a los que el USUARIO pueda tener acceso. El USUARIO asume la responsabilidad del uso del portal.</p>
+                <p><strong>4. Propiedad intelectual e industrial:</strong><br>
+                El Diseñador por sí o como cesionaria, es titular de todos los derechos de propiedad intelectual e industrial de su página web, así como de los elementos contenidos en la misma (a título enunciativo, imágenes, sonido, audio, vídeo, software o textos; marcas o logotipos, combinaciones de colores, estructura y diseño, selección de materiales usados, programas de ordenador necesarios para su funcionamiento, acceso y uso, etc.), titularidad de El Diseñador o bien de sus licenciantes. Todos los derechos reservados.</p>
             </div>
         </div>
     </div>
 
-    <!-- Modal Política de Privacidad -->
-    <div id="modal-privacidad" class="modal fixed inset-0 z-[60] opacity-0 invisible flex items-center justify-center p-4">
-        <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="closeModal('modal-privacidad')"></div>
-        <div class="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-3xl max-h-[80vh] overflow-y-auto relative z-10 shadow-2xl">
-            <div class="p-6 md:p-8">
-                <div class="flex justify-between items-center mb-6 border-b border-slate-800 pb-4">
-                    <h2 class="text-2xl font-bold text-white">Política de Privacidad</h2>
-                    <button onclick="closeModal('modal-privacidad')" class="text-slate-400 hover:text-white bg-slate-800 rounded-full p-2"><i class="ph ph-x"></i></button>
-                </div>
-                <div class="prose prose-invert prose-slate max-w-none text-sm text-slate-300 space-y-4">
-                    <p>Conforme al Reglamento (UE) 2016/679 (RGPD) y la Ley Orgánica 3/2018 (LOPDGDD), te informamos sobre cómo tratamos tus datos personales.</p>
-                    <h3 class="text-white font-semibold mt-4">1. Responsable del tratamiento</h3>
-                    <p>El responsable es Valeria. Contacto: hola@valeriacreative.com.</p>
-                    <h3 class="text-white font-semibold mt-4">2. Finalidad del tratamiento</h3>
-                    <p>Los datos recogidos a través de formularios de contacto se utilizan exclusivamente para:</p>
-                    <ul class="list-disc pl-5">
-                        <li>Responder a tus consultas y solicitudes.</li>
-                        <li>Enviarte presupuesto o información sobre servicios de Community Management y Edición.</li>
-                        <li>Mantener la relación comercial.</li>
-                    </ul>
-                    <h3 class="text-white font-semibold mt-4">3. Legitimación</h3>
-                    <p>La base legal es el consentimiento expreso que nos otorgas al marcar la casilla de aceptación y enviar el formulario de contacto, así como la ejecución de un contrato o medidas precontractuales.</p>
-                    <h3 class="text-white font-semibold mt-4">4. Derechos</h3>
-                    <p>Tienes derecho a acceder, rectificar y suprimir tus datos, así como otros derechos explicados en la información adicional, escribiendo a hola@valeriacreative.com adjuntando copia de tu DNI.</p>
-                </div>
-                <div class="mt-8 pt-4 border-t border-slate-800 text-right">
-                    <button onclick="closeModal('modal-privacidad')" class="px-6 py-2 bg-slate-800 text-white rounded-lg hover:bg-slate-700 transition-colors">Cerrar</button>
-                </div>
+    <!-- Privacy Policy Modal -->
+    <div id="privacy-modal" class="fixed inset-0 z-[100] flex items-center justify-center modal-inactive transition-opacity duration-300">
+        <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" onclick="closeModal('privacy-modal')"></div>
+        <div class="relative bg-brand-gray w-full max-w-3xl max-h-[80vh] overflow-y-auto rounded-2xl border border-gray-700 p-8 shadow-2xl m-4">
+            <button onclick="closeModal('privacy-modal')" class="absolute top-4 right-4 text-gray-400 hover:text-white">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+            <h2 class="text-2xl font-bold mb-6 text-white">Política de Privacidad</h2>
+            <div class="prose prose-invert max-w-none text-gray-300 text-sm space-y-4">
+                <p><strong>1. Información sobre el Responsable del Tratamiento:</strong><br>
+                El Responsable del Tratamiento de sus datos personales es Omar Asfaray, con email de contacto hola@omarasfaray.com.</p>
+                <p><strong>2. Finalidad del tratamiento de los datos personales:</strong><br>
+                Tratamos la información que nos facilitan las personas interesadas con el fin de gestionar el envío de la información que nos soliciten, proveer a los interesados con ofertas de productos y servicios de su interés y mejorar su experiencia de usuario.</p>
+                <p><strong>3. Tiempo de conservación de los datos:</strong><br>
+                Los datos personales proporcionados se conservarán mientras se mantenga la relación mercantil, y no se solicite su supresión por el interesado.</p>
+                <p><strong>4. Legitimación:</strong><br>
+                La base legal para el tratamiento de sus datos es la ejecución del contrato de prestación de servicios y/o el consentimiento del interesado.</p>
+                <p><strong>5. Destinatarios:</strong><br>
+                Los datos no se comunicarán a ningún tercero ajeno a Omar Asfaray, salvo obligación legal.</p>
+                <p><strong>6. Derechos:</strong><br>
+                Cualquier persona tiene derecho a obtener confirmación sobre si en Omar Asfaray estamos tratando datos personales que les conciernan, o no. Las personas interesadas tienen derecho a si acceder a sus datos personales, así como a solicitar la rectificación de los datos inexactos o, en su caso, solicitar su supresión.</p>
             </div>
         </div>
     </div>
 
-    <!-- Modal Política de Cookies -->
-    <div id="modal-cookies" class="modal fixed inset-0 z-[60] opacity-0 invisible flex items-center justify-center p-4">
-        <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="closeModal('modal-cookies')"></div>
-        <div class="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-3xl max-h-[80vh] overflow-y-auto relative z-10 shadow-2xl">
-            <div class="p-6 md:p-8">
-                <div class="flex justify-between items-center mb-6 border-b border-slate-800 pb-4">
-                    <h2 class="text-2xl font-bold text-white">Política de Cookies</h2>
-                    <button onclick="closeModal('modal-cookies')" class="text-slate-400 hover:text-white bg-slate-800 rounded-full p-2"><i class="ph ph-x"></i></button>
-                </div>
-                <div class="prose prose-invert prose-slate max-w-none text-sm text-slate-300 space-y-4">
-                    <p>Este sitio web utiliza cookies y/o tecnologías similares que almacenan y recuperan información cuando navegas.</p>
-                    <h3 class="text-white font-semibold mt-4">1. ¿Qué son las cookies?</h3>
-                    <p>Las cookies son pequeños ficheros de texto que se descargan en el dispositivo del usuario al acceder a una página web. Permiten, entre otras cosas, almacenar y recuperar información sobre los hábitos de navegación.</p>
-                    <h3 class="text-white font-semibold mt-4">2. Tipos de cookies que usamos</h3>
-                    <ul class="list-disc pl-5">
-                        <li><strong>Cookies técnicas:</strong> Necesarias para el correcto funcionamiento de la web (ej. el propio banner de cookies).</li>
-                        <li><strong>Cookies analíticas:</strong> (Google Analytics, etc.) Nos permiten cuantificar el número de usuarios y realizar la medición y análisis estadístico.</li>
-                    </ul>
-                    <h3 class="text-white font-semibold mt-4">3. Gestión de cookies</h3>
-                    <p>Puedes permitir o bloquear las cookies, así como borrar tus datos de navegación desde las opciones de tu navegador web:</p>
-                    <ul class="list-disc pl-5">
-                        <li>Chrome: Configuración -> Privacidad y seguridad.</li>
-                        <li>Firefox: Opciones -> Privacidad & Seguridad.</li>
-                        <li>Safari: Preferencias -> Privacidad.</li>
-                    </ul>
-                </div>
-                <div class="mt-8 pt-4 border-t border-slate-800 text-right">
-                    <button onclick="closeModal('modal-cookies')" class="px-6 py-2 bg-slate-800 text-white rounded-lg hover:bg-slate-700 transition-colors">Cerrar</button>
-                </div>
+    <!-- Cookies Policy Modal -->
+    <div id="cookies-modal" class="fixed inset-0 z-[100] flex items-center justify-center modal-inactive transition-opacity duration-300">
+        <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" onclick="closeModal('cookies-modal')"></div>
+        <div class="relative bg-brand-gray w-full max-w-3xl max-h-[80vh] overflow-y-auto rounded-2xl border border-gray-700 p-8 shadow-2xl m-4">
+            <button onclick="closeModal('cookies-modal')" class="absolute top-4 right-4 text-gray-400 hover:text-white">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+            <h2 class="text-2xl font-bold mb-6 text-white">Política de Cookies</h2>
+            <div class="prose prose-invert max-w-none text-gray-300 text-sm space-y-4">
+                <p>Una cookie es un fichero que se descarga en su ordenador al acceder a determinadas páginas web. Las cookies permiten a una página web, entre otras cosas, almacenar y recuperar información sobre los hábitos de navegación de un usuario o de su equipo y, dependiendo de la información que contengan y de la forma en que utilice su equipo, pueden utilizarse para reconocer al usuario.</p>
+                <p><strong>¿Qué tipos de cookies utiliza esta página web?</strong></p>
+                <ul>
+                    <li><strong>Cookies técnicas:</strong> Son aquellas que permiten al usuario la navegación a través de una página web, plataforma o aplicación y la utilización de las diferentes opciones o servicios que en ella existan.</li>
+                    <li><strong>Cookies de personalización:</strong> Son aquellas que permiten al usuario acceder al servicio con algunas características de carácter general predefinidas en función de una serie de criterios en el terminal del usuario como por ejemplo serian el idioma, el tipo de navegador a través del cual accede al servicio, la configuración regional desde donde accede al servicio, etc.</li>
+                    <li><strong>Cookies de análisis:</strong> Son aquellas que bien tratadas por nosotros o por terceros, nos permiten cuantificar el número de usuarios y así realizar la medición y análisis estadístico de la utilización que hacen los usuarios del servicio ofertado.</li>
+                </ul>
+                <p><strong>Revocación y eliminación de cookies:</strong><br>
+                Puedes permitir, bloquear o eliminar las cookies instaladas en tu equipo mediante la configuración de las opciones del navegador instalado en tu ordenador. En caso de que no permitas la instalación de cookies en tu navegador es posible que no puedas acceder a alguna de las secciones de nuestra web.</p>
             </div>
         </div>
     </div>
 
-    <!-- Lógica de Interfaz y Cookies -->
+    <!-- Cookie Consent Banner (Simulated) -->
+    <div id="cookie-banner" class="fixed bottom-0 left-0 right-0 bg-brand-gray border-t border-gray-800 p-4 z-50 transform translate-y-full transition-transform duration-500 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p class="text-sm text-gray-400 max-w-4xl">
+            Utilizamos cookies propias y de terceros para mejorar nuestros servicios. Si continúas navegando, consideramos que aceptas su uso. Puedes obtener más información en nuestra <button onclick="openModal('cookies-modal')" class="text-brand-400 underline">Política de Cookies</button>.
+        </p>
+        <div class="flex gap-4 whitespace-nowrap">
+            <button onclick="acceptCookies()" class="px-6 py-2 bg-brand-400 text-brand-dark font-bold rounded-lg hover:bg-brand-500 transition-colors text-sm">
+                Aceptar todas
+            </button>
+            <button onclick="acceptCookies()" class="px-6 py-2 border border-gray-600 text-white font-bold rounded-lg hover:bg-gray-700 transition-colors text-sm">
+                Rechazar
+            </button>
+        </div>
+    </div>
+
     <script>
-        // --- Menú Mobile ---
-        const btnMenu = document.getElementById('mobile-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
+        // Initialize Icons
+        lucide.createIcons();
 
-        btnMenu.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
+        // Set current year in footer
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
         });
 
-        // Cerrar menú mobile al hacer click en un enlace
-        document.querySelectorAll('#mobile-menu a').forEach(link => {
+        // Close mobile menu when clicking a link
+        menu.querySelectorAll('a').forEach(link => {
             link.addEventListener('click', () => {
-                mobileMenu.classList.add('hidden');
+                menu.classList.add('hidden');
             });
         });
 
-        // --- Navbar Background al hacer scroll ---
-        const navbar = document.getElementById('navbar');
+        // Navbar scroll effect
         window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
             if (window.scrollY > 20) {
-                navbar.classList.add('shadow-lg');
+                nav.classList.add('shadow-lg');
+                nav.classList.replace('bg-transparent', 'glass-nav');
             } else {
-                navbar.classList.remove('shadow-lg');
+                nav.classList.remove('shadow-lg');
             }
         });
 
-        // --- Lógica del Banner de Cookies (Primera Capa) ---
-        const cookieBanner = document.getElementById('cookie-banner');
-        const btnAceptar = document.getElementById('btn-aceptar-cookies');
-        const btnRechazar = document.getElementById('btn-rechazar-cookies');
+        // Custom Message Box (Replaces Alert)
+        function showMessage(msg) {
+            const feedback = document.getElementById('form-feedback');
+            feedback.textContent = msg;
+            feedback.classList.remove('hidden');
+            
+            // Clear inputs
+            document.getElementById('name').value = '';
+            document.getElementById('email').value = '';
+            document.getElementById('message').value = '';
 
-        // Función para mostrar el banner con animación
-        const showBanner = () => {
+            // Hide message after 5 seconds
             setTimeout(() => {
-                cookieBanner.classList.remove('translate-y-full');
-            }, 500); // Aparece medio segundo después de cargar
-        };
+                feedback.classList.add('hidden');
+            }, 5000);
+        }
 
-        // Función para ocultar el banner
-        const hideBanner = () => {
-            cookieBanner.classList.add('translate-y-full');
-        };
-
-        // Comprobar estado en localStorage
-        document.addEventListener('DOMContentLoaded', () => {
-            const cookiesAccepted = localStorage.getItem('valeria_cookies_status');
-            if (!cookiesAccepted) {
-                showBanner();
-            }
-        });
-
-        // Eventos de botones
-        btnAceptar.addEventListener('click', () => {
-            localStorage.setItem('valeria_cookies_status', 'accepted');
-            hideBanner();
-        });
-
-        btnRechazar.addEventListener('click', () => {
-            localStorage.setItem('valeria_cookies_status', 'rejected');
-            hideBanner();
-        });
-
-        // --- Lógica de Modales (Textos Legales) ---
+        // Modal Logic for Legal Pages
         function openModal(modalId) {
             const modal = document.getElementById(modalId);
-            modal.classList.remove('invisible');
-            modal.classList.remove('opacity-0');
-            document.body.style.overflow = 'hidden'; // Evita scroll de fondo
+            modal.classList.remove('modal-inactive');
+            modal.classList.add('modal-active');
+            document.body.style.overflow = 'hidden'; // Prevent background scrolling
         }
 
         function closeModal(modalId) {
             const modal = document.getElementById(modalId);
-            modal.classList.add('opacity-0');
-            setTimeout(() => {
-                modal.classList.add('invisible');
-                document.body.style.overflow = 'auto';
-            }, 300); // Espera a la transición
+            modal.classList.remove('modal-active');
+            modal.classList.add('modal-inactive');
+            document.body.style.overflow = ''; // Restore scrolling
         }
 
-        // Cerrar modal con la tecla ESC
+        // Close modal on escape key
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
-                const modales = document.querySelectorAll('.modal:not(.invisible)');
-                modales.forEach(modal => closeModal(modal.id));
+                ['legal-modal', 'privacy-modal', 'cookies-modal'].forEach(closeModal);
             }
         });
+
+        // Cookie Banner Logic
+        window.addEventListener('load', () => {
+            // Show banner after a slight delay
+            setTimeout(() => {
+                if(!localStorage.getItem('cookiesAccepted')) {
+                    document.getElementById('cookie-banner').classList.remove('translate-y-full');
+                }
+            }, 1500);
+        });
+
+        function acceptCookies() {
+            localStorage.setItem('cookiesAccepted', 'true');
+            document.getElementById('cookie-banner').classList.add('translate-y-full');
+        }
+
     </script>
 </body>
 </html>
